@@ -27,7 +27,7 @@ export type ComponentModalType =
   | "link"
   | "table";
 
-export const STORAGE_KEY = "myuvce-mdx-editor-draft-v1";
+export const STORAGE_KEY = "myuvce-mdx-editor-draft-v2";
 
 export function toKebabSlug(input: string): string {
   return input
@@ -61,7 +61,7 @@ export function escapeJsxAttr(val: string): string {
 export function buildMdxOutput(draft: EditorDraft): string {
   const safeTitle = escapeYamlString(draft.title.trim() || "Untitled Article");
   const safeDate = draft.date.trim() || new Date().toISOString();
-  const safeAuthor = escapeYamlString(draft.author.trim() || "MyUVCE Team");
+  const safeAuthor = escapeYamlString(draft.author.trim());
   const tagsList = draft.tags
     .map((t) => `"${escapeYamlString(t.trim())}"`)
     .join(", ");
@@ -76,25 +76,3 @@ tags: [${tagsList}]
 ${draft.content.trimStart()}`;
 }
 
-export const DEFAULT_BODY = `Welcome to the **MyUVCE Visual MDX Editor**! Write standard Markdown or insert rich MyUVCE components from the toolbar above.
-
-<Callout type="tip" title="Quick Tip">
-  Use **Ctrl+B** for bold, **Ctrl+I** for italics, or open **Insert Component** to add Callouts, Metric Cards, Tabs, Accordions, and more without memorizing JSX.
-</Callout>
-
-## Why Write for MyUVCE?
-
-Every guide, placement experience, and campus breakdown helps fellow UVCEians navigate K.R. Circle and J.B. Campus better.
-
-<MetricCardGroup>
-  <MetricCard title="Founded" value="1917" description="One of India's oldest engineering colleges" />
-  <MetricCard title="Format" value="MDX" description="Markdown + React UI components" trend="Live Preview" />
-  <MetricCard title="Read Time" value="3 min" description="Crisp, actionable student guides" />
-</MetricCardGroup>
-
-### Next Steps
-
-1. Fill in your article **Title**, **Tags**, and **Author** above.
-2. Draft your content on the left and inspect the **Live Preview** on the right.
-3. Click **Copy MDX** or **Download** and open **Submit on GitHub** to create a Pull Request.
-`;

@@ -108,6 +108,7 @@ export default function MdxLivePreview({ draft }: MdxLivePreviewProps) {
 
   // Match author resolution logic from app/blog/[slug]/page.tsx + customAuthor support
   const matchedBuiltinAuthor: Author | null = (() => {
+    if (!draft.author.trim()) return null;
     const key =
       Object.keys(AUTHORS).find((k) => AUTHORS[k].name === draft.author) ||
       draft.author.toLowerCase().split(" ")[0];
@@ -115,11 +116,14 @@ export default function MdxLivePreview({ draft }: MdxLivePreviewProps) {
   })();
 
   const activeAuthor: Author | null =
-    draft.customAuthor && draft.customAuthor.name === draft.author
+    draft.author.trim() &&
+    draft.customAuthor &&
+    draft.customAuthor.name === draft.author
       ? draft.customAuthor
       : matchedBuiltinAuthor;
 
   const formattedDate = (() => {
+    if (!draft.date.trim()) return "No date set";
     const parsed = new Date(draft.date);
     if (Number.isNaN(parsed.getTime())) return "Invalid Date";
     return parsed.toLocaleDateString("en-IN", { dateStyle: "long" });

@@ -15,7 +15,6 @@ import {
   Eye,
   FileCode2,
   FileText,
-  Github,
   Heading2,
   Heading3,
   Image as ImageIcon,
@@ -34,7 +33,6 @@ import {
 import { AUTHORS } from "@/lib/authors";
 import {
   buildMdxOutput,
-  DEFAULT_BODY,
   isValidIsoDate,
   isValidSlug,
   STORAGE_KEY,
@@ -78,14 +76,14 @@ const CUSTOM_COMPONENT_MENU: {
 
 function createDefaultDraft(): EditorDraft {
   return {
-    title: "MyUVCE Campus Survival Guide",
-    slug: "myuvce-campus-survival-guide",
+    title: "",
+    slug: "",
     slugManuallyEdited: false,
-    date: "2026-09-20T10:00:00.000Z",
-    author: AUTHOR_LIST[0]?.name || "Mohammad Ayaan Khan",
+    date: "",
+    author: "",
     customAuthor: null,
-    tags: ["guide", "campus"],
-    content: DEFAULT_BODY,
+    tags: [],
+    content: "",
   };
 }
 
@@ -121,6 +119,11 @@ export default function MdxEditorClient() {
             ...prev,
             ...parsed,
             tags: Array.isArray(parsed.tags) ? parsed.tags : prev.tags,
+          }));
+        } else {
+          setDraft((prev) => ({
+            ...prev,
+            date: new Date().toISOString(),
           }));
         }
       } catch {
@@ -380,9 +383,6 @@ export default function MdxEditorClient() {
   };
 
   const resolvedFilename = `${draft.slug.trim() || "my-article"}.mdx`;
-  const githubNewFileUrl = `https://github.com/mrmak419/myuvce/new/main/content/blog?filename=${encodeURIComponent(
-    resolvedFilename
-  )}`;
 
   const authorOptions = useMemo(() => {
     const names = AUTHOR_LIST.map((a) => ({ name: a.name, role: a.role }));
@@ -464,17 +464,6 @@ export default function MdxEditorClient() {
             <Download className="w-4 h-4" />
             Download <span className="hidden sm:inline font-mono">{resolvedFilename}</span>
           </button>
-
-          <a
-            href={githubNewFileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Copy your MDX first, then paste it into the GitHub editor"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-zinc-900 hover:bg-zinc-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors shadow-sm"
-          >
-            <Github className="w-4 h-4" />
-            Submit on GitHub
-          </a>
         </div>
       </div>
 
@@ -588,6 +577,7 @@ export default function MdxEditorClient() {
                 onChange={(e) => setDraft((prev) => ({ ...prev, author: e.target.value }))}
                 className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700 rounded-xl text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               >
+                <option value="">None</option>
                 {authorOptions.map((a) => (
                   <option key={a.name} value={a.name}>
                     {a.name} {a.role ? `(${a.role})` : ""}
