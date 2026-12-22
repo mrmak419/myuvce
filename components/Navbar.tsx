@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, FileText, BookOpen, Map as MapIcon, Calendar, Users, Menu, X, Image as ImageIcon, Star } from "lucide-react";
+import { Home, FileText, BookOpen, Map as MapIcon, Calendar, Users, Menu, X, Image as ImageIcon, Star, Plus } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 // --- Desktop Navigation Links (Flattened) ---
@@ -79,7 +79,7 @@ export default function Navbar() {
     return null; // Return nothing, completely hiding top and bottom navs
   }
 
-  const showMobileHeader = pathname === "/" || pathname?.startsWith("/blog");
+  const showMobileHeader = pathname === "/" || pathname?.startsWith("/blog") || pathname?.startsWith("/editor");
 
   return (
     <>
@@ -128,8 +128,20 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Theme Toggle */}
-            <div className="flex items-center md:pl-4 md:border-l border-zinc-200 dark:border-zinc-800/50">
+            {/* Write Article (+) & Theme Toggle */}
+            <div className="flex items-center gap-2 sm:gap-2.5 md:pl-4 md:border-l border-zinc-200 dark:border-zinc-800/50">
+              <Link
+                href="/editor"
+                title="Write Article"
+                aria-label="Write Article"
+                className={`p-2 sm:p-2.5 rounded-full border shadow-sm backdrop-blur-sm hover:scale-105 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-500/50 dark:focus:ring-indigo-400/50 group ${
+                  pathname === "/editor" || pathname?.startsWith("/editor/")
+                    ? "border-indigo-300 dark:border-indigo-500/50 bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400"
+                    : "border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-slate-700 dark:text-zinc-200"
+                }`}
+              >
+                <Plus className="w-4 h-4 sm:w-5 sm:h-5 group-hover:rotate-90 transition-transform duration-300" />
+              </Link>
               <ThemeToggle />
             </div>
 

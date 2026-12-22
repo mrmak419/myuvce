@@ -3,8 +3,6 @@ import { supabase } from "@/lib/supabase";
 import PortalClient from "./PortalClient";
 import { XCircle } from "lucide-react";
 
-export const runtime = "edge";
-
 // SEO & OpenGraph UPGRADE: Dynamic WhatsApp Previews for Tickets
 export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
   const { token } = await params;
