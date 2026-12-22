@@ -5,7 +5,6 @@ import EventCard from "@/components/EventCard";
 import { Suspense } from "react";
 
 export const dynamic = "force-dynamic";
-export const runtime = 'edge';
 
 export default async function EventsFeed({
   searchParams,

@@ -5,8 +5,6 @@ import EventCard from "@/components/EventCard";
 import ExpandableDescription from "@/components/ExpandableDescription"; 
 import { Calendar, Mail, Instagram, Globe, Linkedin, Twitter, ExternalLink } from "lucide-react";
 
-export const runtime = 'edge';
-
 // Helper to grab the right icon based on the JSONB key
 const getSocialIcon = (platform: string) => {
   const p = platform.toLowerCase();
